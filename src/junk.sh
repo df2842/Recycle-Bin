@@ -15,3 +15,17 @@ h_flag=false
 l_flag=false
 p_flag=false
 
+while getopts ":hlp" opt; do
+  case $opt in
+    h) h_flag=true ;;
+    l) l_flag=true ;;
+    p) p_flag=true ;;
+    \?)
+      echo "Error: Unknown option '-$OPTARG'." >&2
+      echo -e "$usage" >&2
+      exit 1
+      ;;
+  esac
+  (( flag_count++ ))
+done
+

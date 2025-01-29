@@ -40,3 +40,20 @@ if [ $flag_count -gt 1 ] || [[ $flag_count -eq 1 && $# -gt 1 ]]; then
   exit 1
 fi
 
+if [ $h_flag == true ]; then
+  echo -e "$usage" >&1
+  exit 0
+fi
+
+mkdir -p "$junk"
+
+if [ $l_flag == true ]; then
+  echo -e "$(ls -lAF "$junk")" >&1
+  exit 0
+fi
+
+if [ $p_flag == true ]; then
+  rm -rf "$junk"/* "$junk"/.* 2> /dev/null
+  exit 0
+fi
+

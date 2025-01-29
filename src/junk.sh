@@ -53,7 +53,7 @@ if [ $l_flag == true ]; then
 fi
 
 if [ $p_flag == true ]; then
-  rm -rf "$junk"/* "$junk"/.* 2> /dev/null
+  rm -rf "${junk:?}/"* "${junk:?}/".* 2> /dev/null
   exit 0
 fi
 

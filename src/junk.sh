@@ -29,3 +29,14 @@ while getopts ":hlp" opt; do
   (( flag_count++ ))
 done
 
+if [ $# -eq 0 ]; then
+  echo -e "$usage" >&2
+  exit 1
+fi
+
+if [ $flag_count -gt 1 ] || [[ $flag_count -eq 1 && $# -gt 1 ]]; then
+  echo "Error: Too many options enabled." >&2
+  echo -e "$usage" >&2
+  exit 1
+fi
+

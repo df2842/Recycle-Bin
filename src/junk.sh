@@ -57,3 +57,12 @@ if [ $p_flag == true ]; then
   exit 0
 fi
 
+for arg in "$@"; do
+  if [ ! -d "$arg" ] && [ ! -f "$arg" ]; then
+    echo "Warning: '$arg' not found" >&1
+  else
+    mv "$arg" "$junk"
+  fi
+done
+
+exit 0

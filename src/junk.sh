@@ -10,23 +10,23 @@ EOF
 )
 readonly junk="$HOME/.junk"
 
-flag_count=0
-h_flag=false
-l_flag=false
-p_flag=false
+h_flag=0
+l_flag=0
+p_flag=0
+flag_multiplicity=0
+only_flags=1
 
 while getopts ":hlp" opt; do
   case $opt in
-    h) h_flag=true ;;
-    l) l_flag=true ;;
-    p) p_flag=true ;;
+    h) h_flag=1 ;;
+    l) l_flag=1 ;;
+    p) p_flag=1 ;;
     \?)
       echo "Error: Unknown option '-$OPTARG'." >&2
       echo -e "$usage" >&2
       exit 1
       ;;
   esac
-  (( flag_count++ ))
 done
 
 if [ $# -eq 0 ]; then
@@ -34,25 +34,33 @@ if [ $# -eq 0 ]; then
   exit 1
 fi
 
-if [ $flag_count -gt 1 ] || [[ $flag_count -eq 1 && $# -gt 1 ]]; then
+for arg in "$@"; do
+  if [[ $arg != -* ]]; then
+    only_flags=0
+    break
+  fi
+done
+
+flag_multiplicity=$(( h_flag + l_flag + p_flag ))
+if [ $flag_multiplicity -gt 1 ] || [[ $flag_multiplicity -eq 1 && $only_flags -eq 0 ]]; then
   echo "Error: Too many options enabled." >&2
   echo -e "$usage" >&2
   exit 1
 fi
 
-if [ $h_flag == true ]; then
+if [ $h_flag -eq 1 ]; then
   echo -e "$usage" >&1
   exit 0
 fi
 
 mkdir -p "$junk"
 
-if [ $l_flag == true ]; then
+if [ $l_flag -eq 1 ]; then
   echo -e "$(ls -lAF "$junk")" >&1
   exit 0
 fi
 
-if [ $p_flag == true ]; then
+if [ $p_flag -eq 1 ]; then
   rm -rf "${junk:?}/"* "${junk:?}/".* 2> /dev/null
   exit 0
 fi

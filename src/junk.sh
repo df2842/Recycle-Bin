@@ -14,7 +14,6 @@ h_flag=0
 l_flag=0
 p_flag=0
 flag_multiplicity=0
-only_flags=1
 
 while getopts ":hlp" opt; do
   case $opt in
@@ -34,15 +33,8 @@ if [ $# -eq 0 ]; then
   exit 1
 fi
 
-for arg in "$@"; do
-  if [[ $arg != -* ]]; then
-    only_flags=0
-    break
-  fi
-done
-
 flag_multiplicity=$(( h_flag + l_flag + p_flag ))
-if [ $flag_multiplicity -gt 1 ] || [[ $flag_multiplicity -eq 1 && $only_flags -eq 0 ]]; then
+if [ $flag_multiplicity -gt 1 ] || [[ $flag_multiplicity -eq 1 && ${!#} != -* ]]; then
   echo "Error: Too many options enabled." >&2
   echo -e "$usage" >&2
   exit 1
